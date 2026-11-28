@@ -5,9 +5,10 @@ program, the install scripts and this report were **written by that AI**. The ow
 find the fix and did not write any of the code. The owner provided the broken hardware and five months
 of failed attempts, allowed the changes, clicked "Yes" on the Windows permission prompts, signed back
 in after each restart, checked the results as they came in, and asked for all of this to be said
-plainly. The assistant was ZCode, running the GLM 5.4 model from Z.ai. The owner has since used the
-card for their own workloads and reports that it is working; those sessions were not recorded beyond
-what the Windows event log and the keep-alive's own log show (see [Limits](#limits-and-unknowns)).
+plainly. The assistant was ZCode, running the GLM 5.4 model from Z.ai. The owner has since run AI
+workloads on the card for more than 24 hours by their own account and considers the problem solved;
+those sessions were not recorded beyond two one-minute recordings, the Windows event log and the
+keep-alive's own log (see [Limits](#limits-and-unknowns)).
 
 If this helps you, an issue saying so (card model, driver version, what you were doing) would help the
 next person. If it does not, say that too.
@@ -26,8 +27,9 @@ next person. If it does not, say that too.
 - Same load that crashed the card 3 times out of 3: **35 full model loads with the keep-alive running,
   none crashed**, plus 20 minutes of AI workload and two 3-minute heavy loads. It also passed checks
   after two cold restarts, at PCIe Gen3 and at Gen5, with the keep-alive starting by itself.
-- Since then, about 15 hours of uptime with the keep-alive running while another program kept the
-  card at 100% load and 300 W: zero driver errors and zero hardware errors in the Windows event log.
+- Since then, **41 hours of uptime** with the keep-alive running, during which AI workloads ran on the
+  card for more than 24 hours by the owner's account: zero driver errors and zero hardware errors in
+  the Windows event log.
 - Nobody knows why. This is a workaround for a card fault, not a repair. It has been tried on exactly
   one card.
 
@@ -145,10 +147,11 @@ With a keep-alive running, the card also got through:
   258 W, 66 °C), fans up to 55%, and no Windows hardware-error events.
 - Two cold restarts (Gen3 and Gen5), with the keep-alive starting by itself at sign-in before anything
   else.
-- About 15 hours of uptime from the evening of 2026-11-26 (21:02 that day to 11:52 the next) while
-  another program kept the card at full load (299–301 W and 98–100% busy in a one-minute recording).
-  The Windows event log shows zero NVIDIA driver events, zero hardware-error events and no unexpected
-  shutdowns for the whole period. Only one minute of it was recorded.
+- 41 hours of uptime from the restart on 2026-11-26 at 21:02 up to 2026-11-28 at 14:25, with no
+  restart. By the owner's account, AI workloads ran on the card for more than 24 hours of that time.
+  The Windows event log shows zero NVIDIA driver events, zero hardware-error events, no unexpected
+  shutdowns and no display-driver resets for the whole period. Only two minutes of it were recorded
+  (one on each day): 299–301 W and 98–100% busy on 2026-11-27, 300 W and 98–100% busy on 2026-11-28.
 
 ### What it costs
 
@@ -233,7 +236,7 @@ initialized state that a cold card is missing when a large load arrives.
    context), but that has not been tried.
 7. **Two display setups.** The tests up to the Gen5 check ran with no display on the 5070 Ti, so the
    card dropped to its deepest idle between loads. Since the evening of 2026-11-26 the monitor is on
-   the card itself, where it idles at about 30 W and never reaches that deepest state. The 15-hour
+   the card itself, where it idles at about 30 W and never reaches that deepest state. The 41-hour
    period above is with the display on the card.
 
 ## Mistakes made along the way
